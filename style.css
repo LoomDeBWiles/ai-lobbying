@@ -1553,3 +1553,141 @@ dialog .action:hover {
     gap: 4px 14px;
   }
 }
+.giving {
+  position: absolute;
+  bottom: 15px;
+  left: 18px;
+  background: #ffe4a3;
+  color: #421907;
+  box-shadow: 2px 3px 9px #2417049e;
+  padding: 9px 16px;
+  font: 20px tag;
+  letter-spacing: 0.3px;
+  border-radius: 4px;
+  z-index: 12;
+}
+.giving:hover {
+  background: #ffcf77;
+  color: #351407;
+}
+#ledger h2 {
+  margin: 8px 26px 15px 0;
+}
+#ledger .tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#ledger .tabs button {
+  flex: 1;
+  background: #e6d6b7;
+  border-radius: 4px;
+  font: 19px tag;
+  padding: 9px 6px;
+}
+#ledger .tabs button[aria-pressed="true"] {
+  background: #82271d;
+  color: white;
+}
+#ledger .amount {
+  font: bold 30px Georgia;
+  color: #85251b;
+  margin-top: 16px;
+}
+#ledger input,
+#ledger select {
+  background: #fffaf0;
+  color: #282118;
+  border: 1px solid #977c58;
+  padding: 9px;
+  min-width: 0;
+  font: 16px Arial;
+  border-radius: 3px;
+}
+#ledger input {
+  flex: 1;
+}
+#ledger .filters,
+#ledger .meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0;
+}
+#ledger .meta {
+  font: 17px tag;
+}
+#ledger details {
+  border-top: 1px solid #43250d40;
+}
+#ledger summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  font: 18px/1.1 tag;
+}
+#ledger summary:before {
+  content: "+";
+  color: #85251b;
+}
+#ledger details[open] summary:before {
+  content: "−";
+}
+#ledger summary span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+#ledger summary b {
+  color: #85251b;
+  font: bold 17px Georgia;
+}
+#ledger small {
+  display: block;
+  font: 12px/1.4 Arial;
+  color: #66523a;
+  margin-top: 4px;
+}
+#ledger .bar {
+  display: block;
+  height: 4px;
+  background: #983d27;
+  margin-top: 6px;
+}
+#ledger .entry {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 0;
+  font-size: 14px;
+}
+#ledger .noteText {
+  font-size: 13px;
+}
+#ledger .export {
+  color: #86251a;
+  text-decoration: underline;
+}
+@media (max-width: 770px) {
+  .giving {
+    bottom: 6px;
+    left: 6px;
+    font-size: 17px;
+    padding: 10px;
+  }
+  #ledger .filters {
+    flex-wrap: wrap;
+  }
+  #ledger input {
+    flex-basis: 100%;
+  }
+  #ledger .tabs button {
+    font-size: 16px;
+  }
+  #ledger summary b {
+    font-size: 15px;
+  }
+}

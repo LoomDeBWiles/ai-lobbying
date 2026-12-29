@@ -581,6 +581,11 @@ function openItem(id) {
       "</div><h2>" +
       nameOf(id) +
       "</h2>";
+    if (["ap", "staff", "anth", "pfa"].includes(id))
+      content +=
+        '<button class="action" data-ledger="' +
+        (id === "ap" ? "pac" : id === "staff" ? "staff" : "company") +
+        '">Explore donations ↗</button>';
     if (id === "pfa")
       content +=
         "<p>Anthropic restricted its gifts to policy and education. Election filings do not identify those gifts as the source of any PAC receipt.</p>";
@@ -718,7 +723,7 @@ function about() {
 }
 function records() {
   modal(
-    '<h2>Source register</h2><p>All dates. Select a row to see its context. Dollar amounts are reported under different rules. No grand total is implied.</p><button class="action" id="csv">Download source table</button>' +
+    '<h2>Source register</h2><button class="action" data-ledger="pac">Donation records ↗</button><p>All dates. Select a row to see its context. Dollar amounts are reported under different rules. No grand total is implied.</p><button class="action" id="csv">Download board sources</button>' +
       order
         .map(
           (i) =>
@@ -821,7 +826,7 @@ function records() {
 }
 function find() {
   modal(
-    '<h2>Find a connection</h2><input id="query" type="search" placeholder="Name, firm, bill or amount" aria-label="Search the board"><div id="results"></div>',
+    '<h2>Find a connection</h2><button class="link" data-ledger="pac">Search donation recipients ↗</button><input id="query" type="search" placeholder="Name, firm, bill or amount" aria-label="Search the board"><div id="results"></div>',
   );
   const el = $("#query");
   el.oninput = () => {
@@ -926,7 +931,7 @@ let pointers = new Map(),
   drag,
   dist = 0;
 stage.onpointerdown = (ev) => {
-  if (ev.target.closest("#key,.tools") || ev.button !== 0) return;
+  if (ev.target.closest("#key,.tools,.giving") || ev.button !== 0) return;
   dragged = false;
   const el = ev.target.closest(".card"),
     id = el?.dataset.id;
