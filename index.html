@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Follow the Money — AI lobbying in Washington</title>
+    <meta
+      name="description"
+      content="Explore AI lobbying records, from corporate gifts to the chip bills in Congress."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://loomdebwiles.github.io/ai-lobbying/" />
+    <meta property="og:title" content="Follow the Money — AI lobbying in Washington" />
+    <meta property="og:description" content="Explore 63 documented connections between AI companies, lobbyists, advocacy groups and lawmakers. Select a string to read the records." />
+    <meta property="og:image" content="https://loomdebwiles.github.io/ai-lobbying/share.jpg" />
+    <meta property="og:image:alt" content="Corkboard tracing Anthropic’s pledge to Public First Action and separate grants to Americans for Responsible Innovation." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Follow the Money — AI lobbying in Washington" />
+    <meta name="twitter:description" content="Explore 63 documented connections between AI companies, lobbyists, advocacy groups and lawmakers. Select a string to read the records." />
+    <meta name="twitter:image" content="https://loomdebwiles.github.io/ai-lobbying/share.jpg" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="37" height="38" viewBox="0 0 40 40" aria-hidden="true">
+          <path
+            d="M7 10L32 5 12 32 7 10 34 27 12 32"
+            stroke="#f36340"
+            stroke-width="2"
+            fill="none"
+          />
+          <g fill="#ffc599">
+            <circle cx="7" cy="10" r="4" />
+            <circle cx="32" cy="5" r="4" />
+            <circle cx="12" cy="32" r="4" />
+            <circle cx="34" cy="27" r="4" />
+          </g></svg
+        >Follow the Money
+      </div>
+      <span class="sub">AI LOBBYING<br />WASHINGTON, DC</span>
+      <div id="key"></div>
+      <button id="find" aria-label="Search">
+        <span>⌕</span> <em>Search</em></button
+      ><button id="sources">Records</button>
+    </header>
+    <main id="stage" aria-label="Draggable evidence board">
+      <div id="world">
+        <svg
+          id="threads"
+          width="1170"
+          height="640"
+          viewBox="0 0 1170 640"
+        ></svg>
+        <div id="pins"></div>
+      </div>
+
+      <div class="tools">
+        <button
+          id="home"
+          title="Return to funding"
+          aria-label="Return to funding"
+        >
+          Home</button
+        ><button id="fit">Fit all</button
+        ><button id="minus" aria-label="Zoom out">−</button
+        ><button id="plus" aria-label="Zoom in">+</button>
+      </div>
+    </main>
+    <footer>
+      <span id="time">All dates</span
+      ><input
+        id="quarter"
+        aria-label="Through quarter"
+        type="range"
+        min="0"
+        max="12"
+        value="12"
+      /><button id="all">Show all</button
+      ><span id="hint">Drag to explore · Select a label for sources</span
+      ><button id="about">About &amp; credits</button>
+    </footer>
+    <aside id="panel" hidden aria-label="Evidence">
+      <button class="close" aria-label="Close evidence">×</button>
+      <div id="reading"></div>
+    </aside>
+    <dialog>
+      <button class="close" aria-label="Close window">×</button>
+      <div id="sheet"></div>
+    </dialog>
+    <div role="status" id="toast"></div>
+    <script src="roll.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
